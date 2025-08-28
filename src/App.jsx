@@ -17,8 +17,24 @@ const App = () => {
   const API_BASE_URL = 'https://backend-of-thinktube.onrender.com';
 
   useEffect(() => {
-    checkCurrentVideo();
+    clearCurrentVideo();
   }, []);
+
+  const clearCurrentVideo = async () => {
+    try {
+      await fetch(`${API_BASE_URL}/clear_current_video`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      setCurrentVideo(null);
+      setConversation([]);
+    } catch (error) {
+      console.log('Failed to clear previous video:', error);
+    }
+  };
+
+ 
+
 
   const checkCurrentVideo = async () => {
     try {
